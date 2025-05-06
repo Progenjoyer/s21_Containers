@@ -122,39 +122,42 @@ std::pair<typename set<Key>::iterator, bool> set<Key>::insert(
 
 template <typename Key>
 void set<Key>::erase(iterator pos) {
-  if (!pos.get_tree()) return;
-  Tree* tree = pos.get_tree();
-
-  auto transplant = [&](Tree* u, Tree* v) {
-    if (!u->parent)
-      root_ = v;
-    else if (u == u->parent->left)
-      u->parent->left = v;
-    else
-      u->parent->right = v;
-    if (v) v->parent = u->parent;
-  };
-
-  if (!tree->left)
-    transplant(tree, tree->right);
-  else if (!tree->right)
-    transplant(tree, tree->left);
-  else {
-    Tree* successor = tree->right;
-    while (successor->left) successor = successor->left;
-
-    if (successor->parent != tree) {
-      transplant(successor, successor->right);
-      successor->right = tree->right;
-      if (successor->right) successor->right->parent = successor;
+  Tree* target_node = pos.get_tree();
+  if (!target_node) return; // такого узла нету
+  if (!target_node->left) {
+    Tree* right_child = target_node->right;
+    if (target_node->parent) {
+      if (target_node == target_node->parent->left)
+        target_node->parent->left = right_child;
+      else
+        target_node->parent->right = right_child;
+    } else {
+      root_ = right_child;
     }
-
-    transplant(tree, successor);
-    successor->left = tree->left;
-    if (successor->left) successor->left->parent = successor;
+    if (right_child) right_child->parent = target_node->parent;
+  }
+  else if (!target_node->right) {
+    Tree* left_child = target_node->left;
+    if (target_node->parent) {
+      if (target_node == target_node->parent->left)
+        target_node->parent->left = left_child;
+      else
+        target_node->parent->right = left_child;
+    } else {
+      root_ = left_child;
+    }
+    if (left_child) left_child->parent = target_node->parent;
+  }
+  else {
+    Tree* successor = target_node->right;
+    while (successor->left) successor = successor->left;
+    Key successor_value = successor->data;
+    erase(iterator(successor, root_)); // рекурсия для удаления узла
+    target_node->data = successor_value;
+    return;
   }
 
-  delete tree;
+  delete target_node;
   --size_;
 }
 
