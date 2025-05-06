@@ -9,7 +9,7 @@ template <typename Key>
 set<Key>::set() : root_(nullptr), size_(0) {}
 
 template <typename Key>
-set<Key>::set(std::initializer_list<value_type> const& items) : set() {
+set<Key>::set(std::initializer_list<value_type> const& items) : root_(nullptr), size_(0) {
   for (auto i = items.begin(); i != items.end(); ++i) {
     insert(*i);
   }
@@ -22,7 +22,7 @@ set<Key>::set(const set& s) : root_(nullptr), size_(0) {
 }
 
 template <typename Key>
-set<Key>::set(set&& s) noexcept : root_(s.root_), size_(s.size_) {
+set<Key>::set(set&& s) : root_(s.root_), size_(s.size_) {
   s.root_ = nullptr;
   s.size_ = 0;
 }
@@ -38,7 +38,7 @@ set<Key>& set<Key>::operator=(const set& other) {
 }
 
 template <typename Key>
-set<Key>& set<Key>::operator=(set&& s) noexcept {
+set<Key>& set<Key>::operator=(set&& s) {
   if (this != &s) {
     clear();
     root_ = s.root_;

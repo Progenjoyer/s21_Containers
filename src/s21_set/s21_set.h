@@ -36,10 +36,10 @@ class set {
   set();
   set(std::initializer_list<value_type> const& items);
   set(const set& s);
-  set(set&& s) noexcept;
+  set(set&& s);
   ~set();
   set& operator=(const set& other);
-  set& operator=(set&& s) noexcept;
+  set& operator=(set&& s);
 
   bool empty() const;
   size_type size() const;
@@ -65,7 +65,7 @@ class set {
     iterator(Tree* tree, Tree* root) : tree_(tree), root_(root) {}
 
     value_type& operator*() const { return tree_->data; }
-    Tree* get_tree() const { return tree_; }  // Геттер для получения дерева
+    Tree* get_tree() const { return tree_; }
 
     iterator& operator++() {
       if (!tree_) return *this;
@@ -135,7 +135,7 @@ class set {
 
     const_reference operator*() const {
       return this->get_tree()->data;
-    }  // Используем get_tree()
+    } 
   };
 };
 

@@ -44,7 +44,7 @@ class list {
   ~list();
 
   list& operator=(const list& other); //копирующий оператор присваивания
-  list& operator=(list&& other) noexcept; //оператор перемещения
+  list& operator=(list&& other); //оператор перемещения
 
   const_reference front();
   const_reference back();
@@ -92,14 +92,13 @@ class list {
     bool operator==(const Iterator& other) const { return ptr_ == other.ptr_; }
     bool operator!=(const Iterator& other) const { return ptr_ != other.ptr_; }
 
-    Node* get_ptr() const noexcept { return ptr_; } // ✅ Геттер для доступа
-    void set_ptr(Node* ptr) noexcept { ptr_ = ptr; }
+    Node* get_ptr() const { return ptr_; } 
+    void set_ptr(Node* ptr) { ptr_ = ptr; }
 
    protected:
-    Node* ptr_;  // Защищенный доступ для наследования в Const_iterator
+    Node* ptr_;
   };
 
-  // Класс константного итератора, наследуем от обычного
   class Const_iterator : public Iterator {
    public:
     Const_iterator(Node* ptr = nullptr) : Iterator(ptr) {}
@@ -109,8 +108,7 @@ class list {
   };
 };
 
-}  // namespace s21
-
-#include "s21_list.tpp"
+}  
+#include "s21_list-inl.h"
 
 #endif  // S21_LIST_H_

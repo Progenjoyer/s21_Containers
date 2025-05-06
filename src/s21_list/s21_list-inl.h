@@ -1,5 +1,5 @@
-#ifndef S21_LIST_TPP
-#define S21_LIST_TPP
+#ifndef S21_LIST_INL_H
+#define S21_LIST_INL_H
 #include "s21_list.h"
 
 namespace s21 {
@@ -9,7 +9,7 @@ list<T>::list() : front_(nullptr), back_(nullptr), size_(0) {}
 
 template <typename T>
 list<T>::list(const list<value_type>& other)
-    : front_(nullptr), back_(nullptr), size_(0) {
+    : front_(nullptr), back_(nullptr), size_(0) { 
   copy_list(other);
 }
 
@@ -73,7 +73,7 @@ list<T>& list<T>::operator=(const list<T>& other) {
 }
 
 template <typename T>
-list<T>& list<T>::operator=(list<T>&& other) noexcept {
+list<T>& list<T>::operator=(list<T>&& other) {
   if (this != &other) {
     free_memory();
     move_list(std::move(other));
@@ -133,7 +133,6 @@ void list<T>::clear() {
   free_memory();
 }
 
-// с этого момента доработать
 template <typename T>
 typename list<T>::iterator list<T>::insert(iterator pos,
                                            const_reference value) {
