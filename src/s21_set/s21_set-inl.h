@@ -10,7 +10,7 @@ set<Key>::set() : root_(nullptr), size_(0) {}
 
 template <typename Key>
 set<Key>::set(std::initializer_list<value_type> const& items) : root_(nullptr), size_(0) {
-  for (auto i = items.begin(); i != items.end(); ++i) {
+  for (auto i : items) {
     insert(*i);
   }
 }
@@ -54,6 +54,7 @@ set<Key>::~set() {
   delete_tree(root_);
 }
 
+// рекурсию получше изучить
 template <typename Key>
 typename set<Key>::Tree* set<Key>::copy_tree(Tree* tree, Tree* parent) {
   if (!tree) return nullptr;
