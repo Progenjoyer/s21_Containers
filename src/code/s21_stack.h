@@ -9,11 +9,12 @@ template <typename T, typename Container = list2<T>>
 class stack {
  private:
   Container c;
+
  public:
-  using value_type = typename Container::value_type;  
+  using value_type = typename Container::value_type;
   using reference = typename Container::reference;
   using const_reference = typename Container::const_reference;
-  using size_type = typename Container::size_type; 
+  using size_type = typename Container::size_type;
 
   stack() : c{Container()} {}
   stack(std::initializer_list<value_type> const &items);
@@ -35,7 +36,8 @@ class stack {
   void pop();
   void swap(stack &other) noexcept;
 
-  template <class... Args> void insert_many(Args &&...args);
+  template <class... Args>
+  void insert_many(Args &&...args);
 };
 
 // Constructors -----------------------------------------------------
@@ -43,13 +45,14 @@ template <typename T, typename Container>
 stack<T, Container>::stack(const Container &s) : c(s) {}
 
 template <typename T, typename Container>
-stack<T, Container>::stack(std::initializer_list<value_type> const &items) : c(items) {}
+stack<T, Container>::stack(std::initializer_list<value_type> const &items)
+    : c(items) {}
 
 template <typename T, typename Container>
 stack<T, Container>::stack(Container &&other) noexcept : c(std::move(other)) {}
 
 template <typename T, typename Container>
-stack<T, Container>::stack(stack &&other) noexcept: c(std::move(other.c)) {}
+stack<T, Container>::stack(stack &&other) noexcept : c(std::move(other.c)) {}
 
 template <typename T, typename Container>
 stack<T, Container>::stack(const stack &other) : c(other.c) {}

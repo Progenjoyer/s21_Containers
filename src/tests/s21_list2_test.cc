@@ -7,10 +7,12 @@ template <typename T>
 static void print_list(const std::list<T> &l);
 
 template <typename T>
-static void print_2_lists(const std::list<T> &std_list, const s21::list2<T> &s21_list);
+static void print_2_lists(const std::list<T> &std_list,
+                          const s21::list2<T> &s21_list);
 
 template <typename T>
-static bool lists_cmp(const std::list<T> &std_list, const s21::list2<T> &s21_list, bool expect);
+static bool lists_cmp(const std::list<T> &std_list,
+                      const s21::list2<T> &s21_list, bool expect);
 
 TEST(list_test, constructor1) {
   s21::list2<int> list;
@@ -61,7 +63,8 @@ TEST(list_test, back) {
 
 TEST(list_test, maxsize) {
   s21::list2<int> list;
-  EXPECT_EQ(list.max_size(), std::numeric_limits<s21::list2<int>::size_type>::max());
+  EXPECT_EQ(list.max_size(),
+            std::numeric_limits<s21::list2<int>::size_type>::max());
 }
 
 TEST(list_test, insert1) {
@@ -408,16 +411,20 @@ TEST(list_test, sort_4) {
 }
 
 TEST(list_test, sort_5) {
-  s21::list2<int> list{3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3, 2, 3, 8, 4, 6, 2, 6, 4, 3};
-  s21::list2<int> list_expected{1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 8, 8, 9, 9, 9};
+  s21::list2<int> list{3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9,
+                       7, 9, 3, 2, 3, 8, 4, 6, 2, 6, 4, 3};
+  s21::list2<int> list_expected{1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4,
+                                5, 5, 5, 6, 6, 6, 7, 8, 8, 9, 9, 9};
   list.sort();
 
   EXPECT_TRUE(list == list_expected);
 }
 
 TEST(list_test, sort_6) {
-  s21::list2<int> list{20, -1, 15, 2,  2,  8,  4, 4, 7,  6,  5, 5, 0, -3, 10, 12, 11, -2, 9, 3, 13, 14, 1, -5};
-  s21::list2<int> list_expected{-5, -3, -2, -1, 0, 1,  2,  2,  3,  4,  4,  5, 5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 20};
+  s21::list2<int> list{20, -1, 15, 2,  2,  8,  4, 4, 7,  6,  5, 5,
+                       0,  -3, 10, 12, 11, -2, 9, 3, 13, 14, 1, -5};
+  s21::list2<int> list_expected{-5, -3, -2, -1, 0, 1,  2,  2,  3,  4,  4,  5,
+                                5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 20};
   list.sort();
 
   EXPECT_TRUE(list == list_expected);
@@ -517,7 +524,6 @@ TEST(list_test, insert_many_back_2) {
   EXPECT_EQ(std_list.size(), s21_list.size());
 }
 
-
 // additionally function definitions - - - - - - - - - - - - - - - - - - -
 template <typename T>
 static void print_list(const std::list<T> &l) {
@@ -528,7 +534,8 @@ static void print_list(const std::list<T> &l) {
 }
 
 template <typename T>
-static void print_2_lists(const std::list<T> &std_list, const s21::list2<T> &s21_list) {
+static void print_2_lists(const std::list<T> &std_list,
+                          const s21::list2<T> &s21_list) {
   std::cout << "std_list(size = " << std_list.size() << "):" << std::endl;
 
   print_list(std_list);
@@ -539,7 +546,8 @@ static void print_2_lists(const std::list<T> &std_list, const s21::list2<T> &s21
 }
 
 template <typename T>
-static bool lists_cmp(const std::list<T> &std_list, const s21::list2<T> &s21_list, bool expect) {
+static bool lists_cmp(const std::list<T> &std_list,
+                      const s21::list2<T> &s21_list, bool expect) {
   bool res = true;
   auto std_iter = std_list.cbegin();
   auto s21_iter = s21_list.cbegin();

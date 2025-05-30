@@ -5,5 +5,4 @@
 
 #include "./../s21_containers.h"
 
-
 #endif  // MAIN_TEST_H

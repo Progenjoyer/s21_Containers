@@ -135,9 +135,7 @@ class set {
     const_iterator(Tree* tree, Tree* root) : iterator(tree, root) {}
     const_iterator(const iterator& it) : iterator(it) {}
 
-    const_reference operator*() const {
-      return this->get_tree()->data;
-    } 
+    const_reference operator*() const { return this->get_tree()->data; }
   };
 };
 

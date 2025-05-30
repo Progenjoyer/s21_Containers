@@ -9,7 +9,8 @@ template <typename Key>
 set<Key>::set() : root_(nullptr), size_(0) {}
 
 template <typename Key>
-set<Key>::set(std::initializer_list<value_type> const& items) : root_(nullptr), size_(0) {
+set<Key>::set(std::initializer_list<value_type> const& items)
+    : root_(nullptr), size_(0) {
   for (auto i : items) {
     insert(i);
   }
@@ -124,7 +125,7 @@ std::pair<typename set<Key>::iterator, bool> set<Key>::insert(
 template <typename Key>
 void set<Key>::erase(iterator pos) {
   Tree* target_node = pos.get_tree();
-  if (!target_node) return; // такого узла нету
+  if (!target_node) return;  // такого узла нету
   if (!target_node->left) {
     Tree* right_child = target_node->right;
     if (target_node->parent) {
@@ -136,8 +137,7 @@ void set<Key>::erase(iterator pos) {
       root_ = right_child;
     }
     if (right_child) right_child->parent = target_node->parent;
-  }
-  else if (!target_node->right) {
+  } else if (!target_node->right) {
     Tree* left_child = target_node->left;
     if (target_node->parent) {
       if (target_node == target_node->parent->left)
@@ -148,12 +148,11 @@ void set<Key>::erase(iterator pos) {
       root_ = left_child;
     }
     if (left_child) left_child->parent = target_node->parent;
-  }
-  else {
+  } else {
     Tree* successor = target_node->right;
     while (successor->left) successor = successor->left;
     Key successor_value = successor->data;
-    erase(iterator(successor, root_)); // рекурсия для удаления узла
+    erase(iterator(successor, root_));  // рекурсия для удаления узла
     target_node->data = successor_value;
     return;
   }

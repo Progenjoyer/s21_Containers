@@ -5,7 +5,8 @@
 #include "./main_test.h"
 
 template <typename T>
-static bool stackscmp(std::stack<T, std::list<int>> &std_stack, s21::stack<T, s21::list2<int>> &s21_stack);
+static bool stackscmp(std::stack<T, std::list<int>> &std_stack,
+                      s21::stack<T, s21::list2<int>> &s21_stack);
 
 template <typename T>
 static bool stackscmp(std::stack<T> &std_stack, s21::stack<T> &s21_stack);
@@ -194,7 +195,8 @@ TEST(stack_test, insert_many2) {
 
 // additionally functions -----------------------------------------
 template <typename T>
-static bool stackscmp(std::stack<T, std::list<int>> &std_stack, s21::stack<T, s21::list2<int>> &s21_stack) {
+static bool stackscmp(std::stack<T, std::list<int>> &std_stack,
+                      s21::stack<T, s21::list2<int>> &s21_stack) {
   if (std_stack.size() != s21_stack.size()) {
     return false;
   }

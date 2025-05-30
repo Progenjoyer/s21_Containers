@@ -9,7 +9,7 @@ list<T>::list() : front_(nullptr), back_(nullptr), size_(0) {}
 
 template <typename T>
 list<T>::list(const list<value_type>& other)
-    : front_(nullptr), back_(nullptr), size_(0) { 
+    : front_(nullptr), back_(nullptr), size_(0) {
   copy_list(other);
 }
 
@@ -33,7 +33,6 @@ list<T>::list(size_type n) : front_(nullptr), back_(nullptr), size_(0) {
     push_back(T());
   }
 }
-
 
 template <typename T>
 list<T>::~list() {

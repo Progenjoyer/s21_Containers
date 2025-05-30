@@ -3,7 +3,6 @@
 
 #include <cstddef>
 #include <initializer_list>
-
 #include <iostream>
 #include <limits>
 
@@ -46,8 +45,8 @@ class list {
   list(std::initializer_list<value_type> init_list);
   ~list();
 
-  list& operator=(const list& other); //копирующий оператор присваивания
-  list& operator=(list&& other); //оператор перемещения
+  list& operator=(const list& other);  //копирующий оператор присваивания
+  list& operator=(list&& other);  //оператор перемещения
 
   const_reference front();
   const_reference back();
@@ -69,7 +68,6 @@ class list {
   void reverse();
   void unique();
   void sort();
-
 
   iterator begin();
   iterator end();
@@ -95,7 +93,7 @@ class list {
     bool operator==(const Iterator& other) const { return ptr_ == other.ptr_; }
     bool operator!=(const Iterator& other) const { return ptr_ != other.ptr_; }
 
-    Node* get_ptr() const { return ptr_; } 
+    Node* get_ptr() const { return ptr_; }
     void set_ptr(Node* ptr) { ptr_ = ptr; }
 
    protected:
@@ -111,7 +109,7 @@ class list {
   };
 };
 
-}  
+}  // namespace s21
 #include "s21_list-inl.h"
 
 #endif  // S21_LIST_H_

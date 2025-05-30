@@ -104,7 +104,8 @@ struct list2<value_type>::Element {
 template <typename value_type>
 class list2<value_type>::ListIterator {
  private:
-    Element *element_ptr{nullptr};
+  Element *element_ptr{nullptr};
+
  public:
   friend class list2;
 
@@ -120,14 +121,17 @@ class list2<value_type>::ListIterator {
   bool operator==(const ListIterator &other) const;
   bool operator!=(const ListIterator &other) const;
 
-  operator const_iterator() const noexcept { return const_iterator{element_ptr}; }
+  operator const_iterator() const noexcept {
+    return const_iterator{element_ptr};
+  }
 };
 
 // ListConstIterator - iterator class for constant list
 template <typename value_type>
 class list2<value_type>::ListConstIterator {
  private:
-    Element *element_ptr{nullptr};
+  Element *element_ptr{nullptr};
+
  public:
   friend class list2;
 
@@ -143,7 +147,6 @@ class list2<value_type>::ListConstIterator {
   bool operator==(const ListConstIterator &other) const;
   bool operator!=(const ListConstIterator &other) const;
 };
-
 
 // Definitions ===============================================================
 
@@ -190,19 +193,22 @@ auto list2<value_type>::ListIterator::operator--(int) -> ListIterator {
 }
 
 template <typename value_type>
-bool list2<value_type>::ListIterator::operator==(const ListIterator &other) const {
+bool list2<value_type>::ListIterator::operator==(
+    const ListIterator &other) const {
   return element_ptr == other.element_ptr;
 }
 
 template <typename value_type>
-bool list2<value_type>::ListIterator::operator!=(const ListIterator &other) const {
+bool list2<value_type>::ListIterator::operator!=(
+    const ListIterator &other) const {
   return !(*this == other);
 }
 
 // const_ListIterator definitons -----------------------------------------------
 
 template <typename value_type>
-auto list2<value_type>::ListConstIterator::operator*() const -> const_reference {
+auto list2<value_type>::ListConstIterator::operator*() const
+    -> const_reference {
   return element_ptr->data;
 }
 
@@ -219,7 +225,8 @@ auto list2<value_type>::ListConstIterator::operator++() -> ListConstIterator & {
 }
 
 template <typename value_type>
-auto list2<value_type>::ListConstIterator::operator++(int) -> ListConstIterator {
+auto list2<value_type>::ListConstIterator::operator++(int)
+    -> ListConstIterator {
   ListConstIterator temp(*this);
   ++(*this);
 
@@ -234,7 +241,8 @@ auto list2<value_type>::ListConstIterator::operator--() -> ListConstIterator & {
 }
 
 template <typename value_type>
-auto list2<value_type>::ListConstIterator::operator--(int) -> ListConstIterator {
+auto list2<value_type>::ListConstIterator::operator--(int)
+    -> ListConstIterator {
   ListConstIterator temp(*this);
   --(*this);
 
@@ -242,19 +250,20 @@ auto list2<value_type>::ListConstIterator::operator--(int) -> ListConstIterator 
 }
 
 template <typename value_type>
-bool list2<value_type>::ListConstIterator::operator==(const ListConstIterator &other) const {
+bool list2<value_type>::ListConstIterator::operator==(
+    const ListConstIterator &other) const {
   return element_ptr == other.element_ptr;
 }
 
 template <typename value_type>
-bool list2<value_type>::ListConstIterator::operator!=(const ListConstIterator &other) const {
+bool list2<value_type>::ListConstIterator::operator!=(
+    const ListConstIterator &other) const {
   return !(*this == other);
 }
 
-
 // List definitons -------------------------------------------------------------
 
-// List constructors -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  
+// List constructors -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
 template <typename value_type>
 list2<value_type>::list2(size_type n) {
   for (size_type i = 0; i < n; i++) {
@@ -289,7 +298,7 @@ list2<value_type>::~list2() {
   clear();
 }
 
-//  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  
+//  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
 
 template <typename value_type>
 auto list2<value_type>::operator=(const list2 &l) -> list2 & {
@@ -338,7 +347,7 @@ bool list2<value_type>::operator==(const list2 &l) const {
   return true;
 }
 
-//  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  
+//  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
 
 template <typename value_type>
 auto list2<value_type>::front() const -> const_reference {
@@ -378,7 +387,7 @@ auto list2<value_type>::cend() const -> const_iterator {
   return const_iterator{nullptr};
 }
 
-//  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  
+//  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
 
 template <typename value_type>
 bool list2<value_type>::empty() const noexcept {
@@ -402,7 +411,7 @@ void list2<value_type>::clear() noexcept {
   }
 }
 
-//  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  
+//  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
 
 template <typename value_type>
 auto list2<value_type>::insert(const_iterator pos, const_reference value)
@@ -450,8 +459,8 @@ auto list2<value_type>::erase(const_iterator pos) -> iterator {
       last_ = element->prev;
       last_->next = nullptr;
     } else {
-        element->next->prev = element->prev;
-        element->prev->next = element->next;
+      element->next->prev = element->prev;
+      element->prev->next = element->next;
     }
 
     delete element;
@@ -647,10 +656,12 @@ void list2<value_type>::sort() {
   }
 }
 
-// additionally - insert many  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
+// additionally - insert many  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
+// -  -
 template <typename value_type>
 template <typename... Args>
-auto list2<value_type>::insert_many(const_iterator pos, Args &&...args) -> iterator {
+auto list2<value_type>::insert_many(const_iterator pos, Args &&...args)
+    -> iterator {
   Element *new_element = new Element(value_type{std::forward<Args>(args)...});
 
   Element *current = pos.element_ptr;
@@ -716,7 +727,8 @@ auto list2<value_type>::insert_many_back(Args &&...args) -> reference {
   return new_element->data;
 }
 
-// private methhods  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  
+// private methhods  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
+// -  -
 template <typename value_type>
 void list2<value_type>::list_copy(const list2 &l) {
   Element *current = l.first_;
@@ -756,7 +768,8 @@ auto list2<value_type>::partition(Element *left, Element *right) -> Element * {
   return i;
 }
 
-// additionally - print list  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
+// additionally - print list  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
+// -  -  -
 template <typename value_type>
 void list2<value_type>::print() const {
   for (auto iter = cbegin(); iter != cend(); ++iter) {
