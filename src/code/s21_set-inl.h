@@ -3,11 +3,6 @@
 
 #include "s21_set.h"
 
-#include <iostream>
-#include <initializer_list>
-#include <limits>
-
-
 namespace s21 {
 
 template <typename Key>
