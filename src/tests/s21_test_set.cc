@@ -1,5 +1,6 @@
-#include <gtest/gtest.h>
-#include "s21_set.h"
+#include "../s21_containers.h"
+#include "main_test.h"
+
 TEST(set_constructor, different_values) {
     s21::set<int> _set({7, -1, 100, 42});
     EXPECT_EQ(_set.empty(), 0);
@@ -77,8 +78,3 @@ TEST(set_constructor, different_values) {
     _set.insert(0);
     EXPECT_EQ(_set.contains(0), 1);
   }
-  
-int main(int argc, char **argv) {
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
-}

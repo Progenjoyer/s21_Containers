@@ -1,5 +1,5 @@
-#include <gtest/gtest.h>
-#include "s21_list.h"
+#include "../s21_containers.h"
+#include "main_test.h"
 
 TEST(ListConstructor, DefaultConstructor) {
     s21::list<char> list_char;
@@ -223,10 +223,4 @@ TEST(ListIterators, IteratorIncrement) {
 
     ++it;
     EXPECT_EQ(it, list.end());  
-}
-
-
-int main(int argc, char** argv) {
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
 }

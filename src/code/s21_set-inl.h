@@ -3,6 +3,11 @@
 
 #include "s21_set.h"
 
+#include <iostream>
+#include <initializer_list>
+#include <limits>
+
+
 namespace s21 {
 
 template <typename Key>
@@ -11,7 +16,7 @@ set<Key>::set() : root_(nullptr), size_(0) {}
 template <typename Key>
 set<Key>::set(std::initializer_list<value_type> const& items) : root_(nullptr), size_(0) {
   for (auto i : items) {
-    insert(*i);
+    insert(i);
   }
 }
 
