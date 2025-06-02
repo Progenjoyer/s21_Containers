@@ -3,7 +3,6 @@
 
 #include <cstddef>
 #include <initializer_list>
-// #include <utility>
 #include <iostream>
 #include <limits>
 
@@ -11,7 +10,7 @@ namespace s21 {
 
 template <typename Key>
 class set {
- private:
+ protected:
   struct Tree {
     Key data;
     Tree* left;
@@ -24,6 +23,7 @@ class set {
   size_t size_;
 
   Tree* copy_tree(Tree* tree, Tree* parent);
+  Tree* insert_node(const Key& value, bool allow_duplicates);
   void delete_tree(Tree* tree);
 
  public:

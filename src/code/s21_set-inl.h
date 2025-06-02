@@ -55,7 +55,6 @@ set<Key>::~set() {
   delete_tree(root_);
 }
 
-// рекурсию получше изучить
 template <typename Key>
 typename set<Key>::Tree* set<Key>::copy_tree(Tree* tree, Tree* parent) {
   if (!tree) return nullptr;
@@ -97,35 +96,51 @@ int set<Key>::count(const key_type& key) const {
 }
 
 template <typename Key>
-std::pair<typename set<Key>::iterator, bool> set<Key>::insert(
-    const value_type& value) {
+typename set<Key>::Tree* set<Key>::insert_node(const Key& value, bool allow_duplicates) {
   Tree* parent = nullptr;
   Tree* current = root_;
+
   while (current) {
     parent = current;
-    if (value == current->data)
-      return {iterator(current, root_), false};
-    else if (value < current->data)
+    if (!allow_duplicates && value == current->data) {
+      return nullptr;
+    }
+    if (value < current->data) {
       current = current->left;
-    else
+    } else {
       current = current->right;
+    }
   }
-  Tree* new_tree = new Tree(value);
-  new_tree->parent = parent;
-  if (!parent)
-    root_ = new_tree;
-  else if (value < parent->data)
-    parent->left = new_tree;
-  else
-    parent->right = new_tree;
+
+  Tree* new_node = new Tree(value);
+  new_node->parent = parent;
+
+  if (!parent) {
+    root_ = new_node;
+  } else if (value < parent->data) {
+    parent->left = new_node;
+  } else {
+    parent->right = new_node;
+  }
+
   ++size_;
-  return {iterator(new_tree, root_), true};
+  return new_node;
 }
+
+template <typename Key>
+std::pair<typename set<Key>::iterator, bool> set<Key>::insert(const value_type& value) {
+  Tree* inserted = insert_node(value, false); 
+  if (!inserted) {
+    return {find(value), false}; 
+  }
+  return {iterator(inserted, root_), true};
+}
+
 
 template <typename Key>
 void set<Key>::erase(iterator pos) {
   Tree* target_node = pos.get_tree();
-  if (!target_node) return;  // такого узла нету
+  if (!target_node) return; 
   if (!target_node->left) {
     Tree* right_child = target_node->right;
     if (target_node->parent) {
@@ -152,7 +167,7 @@ void set<Key>::erase(iterator pos) {
     Tree* successor = target_node->right;
     while (successor->left) successor = successor->left;
     Key successor_value = successor->data;
-    erase(iterator(successor, root_));  // рекурсия для удаления узла
+    erase(iterator(successor, root_));  
     target_node->data = successor_value;
     return;
   }
@@ -169,11 +184,15 @@ void set<Key>::swap(set& other) {
 
 template <typename Key>
 void set<Key>::merge(set& other) {
-  for (auto it = other.begin(); it != other.end(); ++it) {
-    insert(*it);
+  for (auto it = other.begin(); it != other.end(); ) {
+    auto current = it++;
+    std::pair<iterator, bool> result = insert(*current);
+    if (result.second) {
+      other.erase(current);
+    }
   }
-  other.clear();
 }
+
 
 template <typename Key>
 typename set<Key>::iterator set<Key>::find(const key_type& key) {
