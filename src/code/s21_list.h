@@ -1,5 +1,5 @@
-#ifndef S21_LIST_H_
-#define S21_LIST_H_
+#ifndef S21_LIST_H
+#define S21_LIST_H
 
 #include <cstddef>
 #include <initializer_list>
@@ -68,6 +68,15 @@ class list {
   void reverse();
   void unique();
   void sort();
+
+  // bonus methods
+  template <typename... Args>
+  iterator insert_many(const_iterator pos, Args&&... args);
+  template <typename... Args>
+  void insert_many_back(Args&&... args);
+  template <typename... Args>
+  void insert_many_front(Args&&... args);
+  // end of bonus
 
   iterator begin();
   iterator end();

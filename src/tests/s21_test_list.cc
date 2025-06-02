@@ -1,5 +1,24 @@
-#include "../s21_containers.h"
+#include <list>
 #include "main_test.h"
+
+// Function for comparing lists------------------------------------------------
+template <typename T>
+bool compare_lists(const std::list<T> &std_list, const s21::list<T> &s21_list) {
+  bool res = true;
+  auto std_iter = std_list.cbegin();
+  auto s21_iter = s21_list.cbegin();
+  if (std_list.size() != s21_list.size()) {
+    res = false;
+  }
+  for (; std_iter != std_list.cend() && s21_iter != s21_list.cend();
+       ++std_iter, ++s21_iter) {
+    if (*std_iter != *s21_iter) {
+      res = false;
+    }
+  }
+  return res;
+}
+//----------------------------------------------------------------------------
 
 TEST(ListConstructor, DefaultConstructor) {
   s21::list<char> list_char;
@@ -223,4 +242,98 @@ TEST(ListIterators, IteratorIncrement) {
 
   ++it;
   EXPECT_EQ(it, list.end());
+}
+
+TEST(insert_many, list_1) {
+  std::list<int> std_list{1, 2, 3, 4};
+  std_list.emplace(std_list.begin(), 2);
+
+  s21::list<int> s21_list{1, 2, 3, 4};
+  s21_list.insert_many(s21_list.begin(), 2);
+
+  EXPECT_TRUE(compare_lists(std_list, s21_list));
+  EXPECT_EQ(std_list.size(), s21_list.size());
+}
+
+TEST(insert_many, list_2) {
+  std::list<int> std_list{1, 2, 3, 4};
+  std_list.emplace(std_list.end(), 2);
+
+  s21::list<int> s21_list{1, 2, 3, 4};
+  s21_list.insert_many(s21_list.end(), 2);
+
+  EXPECT_TRUE(compare_lists(std_list, s21_list));
+  EXPECT_EQ(std_list.size(), s21_list.size());
+}
+
+TEST(insert_many, list_3) {
+  std::list<int> std_list{1, 2, 3, 4};
+  auto std_iter = std_list.begin();
+  ++std_iter;
+  ++std_iter;
+  std_list.emplace(std_iter, 10);
+
+  s21::list<int> s21_list{1, 2, 3, 4};
+  auto s21_iter = s21_list.begin();
+  ++s21_iter;
+  ++s21_iter;
+  s21_list.insert_many(s21_iter, 10);
+
+  EXPECT_TRUE(compare_lists(std_list, s21_list));
+  EXPECT_EQ(std_list.size(), s21_list.size());
+}
+
+TEST(insert_many, list_4) {
+  std::list<int> std_list;
+  std_list.emplace(std_list.begin(), 10);
+
+  s21::list<int> s21_list;
+  s21_list.insert_many(s21_list.begin(), 10);
+
+  EXPECT_TRUE(compare_lists(std_list, s21_list));
+  EXPECT_EQ(std_list.size(), s21_list.size());
+}
+
+TEST(insert_many_front, list_1) {
+  std::list<int> std_list;
+  std_list.emplace_front(10);
+
+  s21::list<int> s21_list;
+  s21_list.insert_many_front(10);
+
+  EXPECT_TRUE(compare_lists(std_list, s21_list));
+  EXPECT_EQ(std_list.size(), s21_list.size());
+}
+
+TEST(insert_many_front, list_2) {
+  std::list<int> std_list{1, 10, 20, 312, 12, 3};
+  std_list.emplace_front(10);
+
+  s21::list<int> s21_list{1, 10, 20, 312, 12, 3};
+  s21_list.insert_many_front(10);
+
+  EXPECT_TRUE(compare_lists(std_list, s21_list));
+  EXPECT_EQ(std_list.size(), s21_list.size());
+}
+
+TEST(insert_many_back, list_1) {
+  std::list<int> std_list;
+  std_list.emplace_back(10);
+
+  s21::list<int> s21_list;
+  s21_list.insert_many_back(10);
+
+  EXPECT_TRUE(compare_lists(std_list, s21_list));
+  EXPECT_EQ(std_list.size(), s21_list.size());
+}
+
+TEST(insert_many_back, list_2) {
+  std::list<int> std_list{1, 10, 20, 312, 12, 3};
+  std_list.emplace_back(10);
+
+  s21::list<int> s21_list{1, 10, 20, 312, 12, 3};
+  s21_list.insert_many_back(10);
+
+  EXPECT_TRUE(compare_lists(std_list, s21_list));
+  EXPECT_EQ(std_list.size(), s21_list.size());
 }

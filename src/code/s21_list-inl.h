@@ -309,6 +309,31 @@ void list<T>::sort() {
   } while (swapped);
 }
 
+// bonus part
+template <typename T>
+template <typename... Args>
+typename list<T>::iterator list<T>::insert_many(const_iterator pos, Args&&... args) {
+  iterator it(pos.get_ptr());
+  for (auto&& value : {T(std::forward<Args>(args))...}) {
+    it = insert(it, value);
+    ++it;
+  }
+  return --it;
+}
+
+template <typename T>
+template <typename... Args>
+void list<T>::insert_many_back(Args&&... args) {
+  (push_back(std::forward<Args>(args)), ...);
+}
+
+template <typename T>
+template <typename... Args>
+void list<T>::insert_many_front(Args&&... args) {
+  auto insert_one = [this](const T& value) { push_front(value); };
+  (insert_one(args), ...);
+}
+
 }  // namespace s21
 
 #endif
