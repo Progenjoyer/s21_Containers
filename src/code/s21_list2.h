@@ -414,8 +414,8 @@ void list2<value_type>::clear() noexcept {
 //  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
 
 template <typename value_type>
-auto list2<value_type>::insert(const_iterator pos,
-                               const_reference value) -> iterator {
+auto list2<value_type>::insert(const_iterator pos, const_reference value)
+    -> iterator {
   Element *new_element = new Element(value);
 
   if (!pos.element_ptr) {
@@ -660,8 +660,8 @@ void list2<value_type>::sort() {
 // -  -
 template <typename value_type>
 template <typename... Args>
-auto list2<value_type>::insert_many(const_iterator pos,
-                                    Args &&...args) -> iterator {
+auto list2<value_type>::insert_many(const_iterator pos, Args &&...args)
+    -> iterator {
   Element *new_element = new Element(value_type{std::forward<Args>(args)...});
 
   Element *current = pos.element_ptr;

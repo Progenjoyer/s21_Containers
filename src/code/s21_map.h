@@ -188,8 +188,8 @@ auto map<K, M>::insert(const_reference value) -> pair_iterator_bool {
 }
 
 template <typename K, typename M>
-auto map<K, M>::insert(const key_type &key,
-                       const mapped_type &obj) -> pair_iterator_bool {
+auto map<K, M>::insert(const key_type &key, const mapped_type &obj)
+    -> pair_iterator_bool {
   auto itr = tree_.insert({key, obj});
 
   return (itr != end()) ? pair_iterator_bool{itr, true}
@@ -197,8 +197,8 @@ auto map<K, M>::insert(const key_type &key,
 }
 
 template <typename K, typename M>
-auto map<K, M>::insert_or_assign(const key_type &key,
-                                 const mapped_type &obj) -> pair_iterator_bool {
+auto map<K, M>::insert_or_assign(const key_type &key, const mapped_type &obj)
+    -> pair_iterator_bool {
   auto itr = tree_.find(key);
   bool obj_exists{false};
 
