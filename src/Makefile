@@ -17,7 +17,7 @@ test: clean
 gcov_report: clean
 	@$(CXX) $(CXXFLAGS) $(GCOVFLAGS) $(TEST_DIR)/*.cc -o test $(LDFLAGS)
 	@./test
-	lcov -t "test" -o test.info -c -d . --no-external
+	lcov -t "test" -o test.info -c -d . --no-external --ignore-errors mismatch
 	genhtml -o report test.info
 	xdg-open report/index.html
 
