@@ -96,7 +96,8 @@ int set<Key>::count(const key_type& key) const {
 }
 
 template <typename Key>
-typename set<Key>::Tree* set<Key>::insert_node(const Key& value, bool allow_duplicates) {
+typename set<Key>::Tree* set<Key>::insert_node(const Key& value,
+                                               bool allow_duplicates) {
   Tree* parent = nullptr;
   Tree* current = root_;
 
@@ -128,19 +129,19 @@ typename set<Key>::Tree* set<Key>::insert_node(const Key& value, bool allow_dupl
 }
 
 template <typename Key>
-std::pair<typename set<Key>::iterator, bool> set<Key>::insert(const value_type& value) {
-  Tree* inserted = insert_node(value, false); 
+std::pair<typename set<Key>::iterator, bool> set<Key>::insert(
+    const value_type& value) {
+  Tree* inserted = insert_node(value, false);
   if (!inserted) {
-    return {find(value), false}; 
+    return {find(value), false};
   }
   return {iterator(inserted, root_), true};
 }
 
-
 template <typename Key>
 void set<Key>::erase(iterator pos) {
   Tree* target_node = pos.get_tree();
-  if (!target_node) return; 
+  if (!target_node) return;
   if (!target_node->left) {
     Tree* right_child = target_node->right;
     if (target_node->parent) {
@@ -167,7 +168,7 @@ void set<Key>::erase(iterator pos) {
     Tree* successor = target_node->right;
     while (successor->left) successor = successor->left;
     Key successor_value = successor->data;
-    erase(iterator(successor, root_));  
+    erase(iterator(successor, root_));
     target_node->data = successor_value;
     return;
   }
@@ -184,7 +185,7 @@ void set<Key>::swap(set& other) {
 
 template <typename Key>
 void set<Key>::merge(set& other) {
-  for (auto it = other.begin(); it != other.end(); ) {
+  for (auto it = other.begin(); it != other.end();) {
     auto current = it++;
     std::pair<iterator, bool> result = insert(*current);
     if (result.second) {
@@ -192,7 +193,6 @@ void set<Key>::merge(set& other) {
     }
   }
 }
-
 
 template <typename Key>
 typename set<Key>::iterator set<Key>::find(const key_type& key) {

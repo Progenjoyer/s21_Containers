@@ -23,7 +23,7 @@ gcov_report: clean
 
 check_style:
 	cp ../materials/linters/.clang-format .
-	clang-format -n code/* tests/*
+	clang-format -n *.h code/* tests/*
 
 clean:
 	@rm -f test

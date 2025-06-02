@@ -5,7 +5,7 @@
 #include <initializer_list>
 #include <iostream>
 
-//#include "./s21_vector2.h"
+// #include "./s21_vector2.h"
 
 namespace s21 {
 
@@ -34,7 +34,7 @@ class array2 {
 
   // Assignment operators
   array2 &operator=(const array2 &a);
-  array2 &operator=(array2 &&a) noexcept; 
+  array2 &operator=(array2 &&a) noexcept;
 
   // Accessors
   constexpr reference at(size_type pos);
@@ -69,7 +69,8 @@ template <typename T, std::size_t N>
 array2<T, N>::array2() : size_(N) {}
 
 template <typename T, std::size_t N>
-array2<T, N>::array2(std::initializer_list<value_type> const &items) : size_(N) {
+array2<T, N>::array2(std::initializer_list<value_type> const &items)
+    : size_(N) {
   std::copy(items.begin(), items.end(), arr);
 }
 

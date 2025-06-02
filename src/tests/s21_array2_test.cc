@@ -4,7 +4,8 @@
 #include "./main_test.h"
 
 template <typename T, std::size_t N>
-static bool compare_arrays(std::array<T, N> std_array, s21::array2<T, N> s21_array2);
+static bool compare_arrays(std::array<T, N> std_array,
+                           s21::array2<T, N> s21_array2);
 
 TEST(array2_test, constructor01) {
   s21::array2<int, 15> arr_2;
@@ -292,7 +293,8 @@ TEST(array2_test, swap) {
 }
 
 template <typename T, std::size_t N>
-static bool compare_arrays(std::array<T, N> std_array, s21::array2<T, N> s21_array2) {
+static bool compare_arrays(std::array<T, N> std_array,
+                           s21::array2<T, N> s21_array2) {
   if (std_array.size() != s21_array2.size()) {
     return false;
   }

@@ -11,6 +11,5 @@
 #include "./code/s21_set.h"
 #include "./code/s21_stack.h"
 #include "./code/s21_vector.h"
-#include "./code/s21_vector2.h"
 
 #endif

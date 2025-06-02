@@ -1,9 +1,9 @@
 #ifndef S21_ARRAY_H
 #define S21_ARRAY_H
 
+#include <algorithm>
 #include <cstddef>
 #include <initializer_list>
-#include <algorithm>
 #include <iostream>
 
 namespace s21 {
