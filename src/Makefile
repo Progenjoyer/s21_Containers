@@ -5,7 +5,7 @@ TEST_DIR = ./tests
 
 CXXFLAGS = -g -Wall -Werror -Wextra -std=c++17
 LDFLAGS = -lgtest -lgtest_main
-#GCOVFLAGS = -fprofile-arcs -ftest-coverage --coverage
+GCOVFLAGS = -fprofile-arcs -ftest-coverage --coverage
 GCOVFLAGS = --coverage
 
 #==============================================================================
