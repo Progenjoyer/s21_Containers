@@ -45,8 +45,8 @@ class list {
   list(std::initializer_list<value_type> init_list);
   ~list();
 
-  list& operator=(const list& other);  //копирующий оператор присваивания
-  list& operator=(list&& other);  //оператор перемещения
+  list& operator=(const list& other);  // копирующий оператор присваивания
+  list& operator=(list&& other);  // оператор перемещения
 
   const_reference front();
   const_reference back();

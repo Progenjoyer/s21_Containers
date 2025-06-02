@@ -36,7 +36,8 @@ class queue {
   void swap(queue &other);
   // bonus
   template <typename... Args>
-  void insert_many_back(Args &&... args);
+  void insert_many_back(Args &&...args);
+
  private:
   list<T> data_;
 };
@@ -45,7 +46,8 @@ template <typename T>
 queue<T>::queue() : data_() {}
 
 template <typename T>
-queue<T>::queue(std::initializer_list<value_type> const &items) : data_(items) {}
+queue<T>::queue(std::initializer_list<value_type> const &items)
+    : data_(items) {}
 
 template <typename T>
 queue<T>::queue(const queue &q) : data_(q.data_) {}
@@ -101,7 +103,7 @@ void queue<T>::swap(queue &other) {
 // bonus
 template <typename T>
 template <typename... Args>
-void queue<T>::insert_many_back(Args &&... args) {
+void queue<T>::insert_many_back(Args &&...args) {
   (data_.push_back(std::forward<Args>(args)), ...);
 }
 }  // namespace s21

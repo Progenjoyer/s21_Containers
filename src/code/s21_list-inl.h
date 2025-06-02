@@ -312,7 +312,8 @@ void list<T>::sort() {
 // bonus part
 template <typename T>
 template <typename... Args>
-typename list<T>::iterator list<T>::insert_many(const_iterator pos, Args&&... args) {
+typename list<T>::iterator list<T>::insert_many(const_iterator pos,
+                                                Args&&... args) {
   iterator it(pos.get_ptr());
   for (auto&& value : {T(std::forward<Args>(args))...}) {
     it = insert(it, value);

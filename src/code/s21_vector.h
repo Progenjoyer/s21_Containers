@@ -49,12 +49,13 @@ class vector {
   void erase(iterator pos);
   void push_back(const_reference value);
   void pop_back();
-  void swap(vector& other);
+  void swap(vector &other);
   // bonus
   template <typename... Args>
-  iterator insert_many(const_iterator pos, Args &&... args);
+  iterator insert_many(const_iterator pos, Args &&...args);
   template <typename... Args>
-  void insert_many_back(Args &&... args);
+  void insert_many_back(Args &&...args);
+
  private:
   size_type size_;
   size_type capacity_;
@@ -65,7 +66,8 @@ template <typename T>
 vector<T>::vector() : size_(0U), capacity_(0U), data_(nullptr) {}
 
 template <typename T>
-vector<T>::vector(size_type n) : size_(n), capacity_(n), data_(new value_type[n]) {
+vector<T>::vector(size_type n)
+    : size_(n), capacity_(n), data_(new value_type[n]) {
   if (data_ == nullptr) {
     throw std::bad_alloc();
   }
@@ -87,14 +89,18 @@ vector<T>::vector(std::initializer_list<value_type> const &items) {
 };
 
 template <typename T>
-vector<T>::vector(const vector &v) : size_(v.size_), capacity_(v.capacity_), data_(new value_type[v.capacity_]) {
+vector<T>::vector(const vector &v)
+    : size_(v.size_),
+      capacity_(v.capacity_),
+      data_(new value_type[v.capacity_]) {
   for (size_type i = 0; i < size_; ++i) {
     data_[i] = v.data_[i];
   }
 };
 
 template <typename T>
-vector<T>::vector(vector &&v) noexcept : size_(v.size_), capacity_(v.capacity_), data_(v.data_) {
+vector<T>::vector(vector &&v) noexcept
+    : size_(v.size_), capacity_(v.capacity_), data_(v.data_) {
   v.data_ = nullptr;
   v.size_ = 0;
   v.capacity_ = 0;
@@ -146,7 +152,7 @@ typename vector<T>::const_reference vector<T>::back() {
 }
 
 template <typename T>
-T* vector<T>::data() {
+T *vector<T>::data() {
   return data_;
 }
 // iterator definitions
@@ -285,7 +291,7 @@ void vector<T>::swap(vector &other) {
 template <typename T>
 template <typename... Args>
 typename vector<T>::iterator vector<T>::insert_many(const_iterator pos,
-                                                    Args &&... args) {
+                                                    Args &&...args) {
   vector<value_type> temp{args...};
   iterator curr_pos = begin() + (pos - begin());
   iterator start = curr_pos;
@@ -298,7 +304,7 @@ typename vector<T>::iterator vector<T>::insert_many(const_iterator pos,
 
 template <typename T>
 template <typename... Args>
-void vector<T>::insert_many_back(Args &&... args) {
+void vector<T>::insert_many_back(Args &&...args) {
   insert_many(end(), std::forward<Args>(args)...);
 }
 };  // namespace s21
